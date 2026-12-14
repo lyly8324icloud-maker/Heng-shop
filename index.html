@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HENG STORE x SAK STORE | ហាងលក់ទំនិញឌីជីថល & ហ្គេម</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kantumruy Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#090d16',
+              card: '#111827',
+              border: '#1f2937',
+              cyan: '#06b6d4',
+              purple: '#8b5cf6',
+              gold: '#f59e0b',
+              khqr: '#e1232e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .neon-glow {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+    }
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Owner Announcement Bar -->
+  <div id="announcement-bar" class="bg-gradient-to-r from-cyan-600 via-purple-600 to-amber-500 text-white text-xs sm:text-sm py-2 px-4 font-medium relative overflow-hidden">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <span class="bg-black/30 px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 flex items-center gap-1">
+        <i class="fa-solid fa-bullhorn text-amber-300"></i> ដំណឹងថ្មី
+      </span>
+      <div class="overflow-hidden flex-1">
+        <div id="marquee-text" class="animate-marquee font-medium">
+          ស្វាគមន៍មកកាន់ HENG STORE x SAK STORE! ទិញមេរៀន VIP, ដំឡើង Member Telegram ធានាមិនធ្លាក់, Mod Free Fire & Update TopUp Free Fire រហ័សទាន់ចិត្ត!
+        </div>
+      </div>
+      <button onclick="openNotificationsModal()" class="shrink-0 bg-black/30 hover:bg-black/50 px-2.5 py-0.5 rounded-full text-xs transition">
+        មើលទាំងអស់ (<span id="notif-count">1</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-gray-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div onclick="switchMainView('store')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 p-0.5 shadow-lg group-hover:scale-105 transition">
+          <div class="w-full h-full bg-gray-950 rounded-[10px] flex items-center justify-center">
+            <i class="fa-solid fa-crown text-amber-400 text-lg sm:text-xl"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-white to-amber-400 bg-clip-text text-transparent leading-tight">
+            HENG STORE <span class="text-xs font-bold text-purple-400">x</span> SAK STORE
+          </h1>
+          <p class="text-[10px] sm:text-xs text-gray-400 hidden sm:block">សហការគ្នា • ទំនុកចិត្ត • រហ័សទាន់ចិត្ត 24/7</p>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Check Order Button -->
+        <button onclick="openOrderCheckModal()" class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gray-800/90 hover:bg-gray-700 border border-gray-700 text-xs sm:text-sm font-semibold text-cyan-400 transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>ឆែក Order</span>
+        </button>
+
+        <!-- Notification Bell -->
+        <button onclick="openNotificationsModal()" class="relative p-2.5 rounded-xl bg-gray-800/90 hover:bg-gray-700 border border-gray-700 text-gray-300 transition" title="ដំណឹងពី Owner">
+          <i class="fa-solid fa-bell"></i>
+          <span id="bell-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">1</span>
+        </button>
+
+        <!-- Owner Panel Button (Hidden unless logged in as Owner) -->
+        <button id="owner-panel-btn" onclick="switchMainView('admin')" class="hidden items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-gray-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="hidden md:inline">Owner Panel</span>
+          <span class="md:hidden">Owner</span>
+        </button>
+
+        <!-- User Profile / Login Button -->
+        <div id="user-nav-area">
+          <button onclick="openAuthModal()" class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>ចូលគណនី</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <main id="store-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    
+    <!-- Hero Banner (SelectStoreKH Inspired Dark Gaming Banner) -->
+    <section class="relative rounded-3xl overflow-hidden border border-gray-800 bg-gradient-to-br from-gray-900 via-[#0f172a] to-purple-950/50 p-6 sm:p-10 shadow-2xl">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            ហាងឌីជីថលផ្លូវការ • HENG STORE សហការជាមួយ SAK STORE
+          </div>
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+            មជ្ឈមណ្ឌលទិញ <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-amber-400">មេរៀន VIP & ទំនិញឌីជីថល</span> ឈានមុខគេ
+          </h2>
+          <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+            ផ្គត់ផ្គង់មេរៀនធ្វើ Logo VIP, មេរៀន Free Fire + Roblox, សេវាកម្មដំឡើង Member Telegram ធានាមិនធ្លាក់, Mod Free Fire (មានវីដេអូបង្ហាញ), Update TopUp Free Fire និងគណនី Premium ជាច្រើនទៀត។
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#products-section" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition flex items-center gap-2">
+              <i class="fa-solid fa-bag-shopping"></i> ទិញទំនិញឥឡូវនេះ
+            </a>
+            <button onclick="openOrderCheckModal()" class="px-5 py-3 rounded-xl bg-gray-800/80 hover:bg-gray-700 border border-gray-700 text-gray-200 font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-receipt text-amber-400"></i> ឆែកលេខ Order របស់អ្នក
+            </button>
+          </div>
+        </div>
+
+        <!-- Owners Info Card -->
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-5 border border-gray-700/60 space-y-3">
+          <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-headset"></i> ម្ចាស់ហាងផ្លូវការ (2 Owners)
+            </span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">ONLINE</span>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-xl bg-gray-900/90 border border-gray-800 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-white flex items-center gap-1.5">
+                  <i class="fa-solid fa-crown text-amber-400 text-xs"></i> @ItUknowSakyzZ
+                </p>
+                <p class="text-[11px] text-gray-400">Owner ទី១ • Sak Store</p>
+              </div>
+              <a href="https://t.me/ItUknowSakyzZ" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs font-semibold transition">
+                <i class="fa-brands fa-telegram"></i> Chat
+              </a>
+            </div>
+            <div class="p-2.5 rounded-xl bg-gray-900/90 border border-gray-800 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-white flex items-center gap-1.5">
+                  <i class="fa-solid fa-crown text-purple-400 text-xs"></i> @heng_king_bot
+                </p>
+                <p class="text-[11px] text-gray-400">Owner ទី២ • Heng Store</p>
+              </div>
+              <a href="https://t.me/heng_king_bot" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-400 text-xs font-semibold transition">
+                <i class="fa-brands fa-telegram"></i> Chat
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Tabs -->
+    <section id="products-section" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Category Pills -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+          <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-cyan-500 text-gray-950 shadow-lg shadow-cyan-500/25">
+            <i class="fa-solid fa-border-all mr-1"></i> ទាំងអស់
+          </button>
+          <button onclick="filterCategory('vip_course')" data-cat="vip_course" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700">
+            <i class="fa-solid fa-graduation-cap text-amber-400 mr-1"></i> មេរៀន VIP
+          </button>
+          <button onclick="filterCategory('telegram')" data-cat="telegram" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700">
+            <i class="fa-brands fa-telegram text-sky-400 mr-1"></i> ដំឡើង Member TG
+          </button>
+          <button onclick="filterCategory('mod_ff')" data-cat="mod_ff" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700">
+            <i class="fa-solid fa-gamepad text-rose-400 mr-1"></i> Mod Free Fire (វីដេអូ)
+          </button>
+          <button onclick="filterCategory('topup_ff')" data-cat="topup_ff" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700">
+            <i class="fa-solid fa-gem text-emerald-400 mr-1"></i> Update TopUp FF
+          </button>
+          <button onclick="filterCategory('digital')" data-cat="digital" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700">
+            <i class="fa-solid fa-box-open text-purple-400 mr-1"></i> ទំនិញឌីជីថលផ្សេងៗ
+          </button>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-64 shrink-0">
+          <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input type="text" id="search-input" oninput="renderProducts()" placeholder="ស្វែងរកទំនិញ..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-xs sm:text-sm text-white placeholder-gray-500" />
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== OWNER ADMIN DASHBOARD VIEW ==================== -->
+  <section id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Admin Header -->
+    <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 text-xs font-bold">OWNER CONTROL PANEL</span>
+          <span id="active-owner-badge" class="text-xs text-gray-400"></span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">ផ្ទាំងគ្រប់គ្រងហាង HENG STORE x SAK STORE</h2>
+        <p class="text-xs sm:text-sm text-gray-400">ពិនិត្យវិក្កយបត្រ អនុញ្ញាតលីងមេរៀន VIP បន្ថែម/កែប្រែទំនិញ និងផ្ញើដំណឹងទៅភ្ញៀវ</p>
+      </div>
+      <button onclick="switchMainView('store')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-sm font-semibold text-white flex items-center gap-2 transition">
+        <i class="fa-solid fa-arrow-left"></i> ត្រឡប់ទៅហាងវិញ
+      </button>
+    </div>
+
+    <!-- Admin Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-panel rounded-2xl p-4 border border-gray-800">
+        <p class="text-xs text-gray-400">Order សរុបទាំងអស់</p>
+        <p id="stat-total-orders" class="text-2xl font-extrabold text-white mt-1">0</p>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 border border-amber-500/30">
+        <p class="text-xs text-amber-400">រង់ចាំការអនុញ្ញាត (Pending)</p>
+        <p id="stat-pending-orders" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 border border-emerald-500/30">
+        <p class="text-xs text-emerald-400">បានអនុញ្ញាតរួច (Approved)</p>
+        <p id="stat-approved-orders" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 border border-cyan-500/30">
+        <p class="text-xs text-cyan-400">ចំនួនទំនិញក្នុងហាង</p>
+        <p id="stat-total-products" class="text-2xl font-extrabold text-cyan-400 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-gray-800">
+      <button onclick="switchAdminTab('orders')" data-admintab="orders" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-gray-950 transition">
+        <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> ពិនិត្យ Order & វិក្កយបត្រ
+      </button>
+      <button onclick="switchAdminTab('products')" data-admintab="products" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+        <i class="fa-solid fa-boxes-stacked mr-1.5"></i> បន្ថែម / កែប្រែ / លុបទំនិញ
+      </button>
+      <button onclick="switchAdminTab('announcements')" data-admintab="announcements" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+        <i class="fa-solid fa-bullhorn mr-1.5"></i> ផ្ញើដំណឹងឲ្យភ្ញៀវ
+      </button>
+      <button onclick="switchAdminTab('khqr')" data-admintab="khqr" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+        <i class="fa-solid fa-qrcode mr-1.5"></i> កំណត់រូបភាព KHQR
+      </button>
+    </div>
+
+    <!-- Admin Tab 1: Orders Management -->
+    <div id="admin-tab-orders" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-bold text-white">បញ្ជីការបញ្ជាទិញរបស់ភ្ញៀវ (ពិនិត្យវិក្កយបត្រ & អនុញ្ញាតលីង)</h3>
+      </div>
+      <div id="admin-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Admin Tab 2: Manage Products -->
+    <div id="admin-tab-products" class="hidden space-y-6">
+      <!-- Add / Edit Product Form -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-gray-700">
+        <h3 id="product-form-title" class="text-base sm:text-lg font-bold text-cyan-400 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle"></i> បន្ថែមទំនិញថ្មីចូលហាង
+        </h3>
+        <form id="product-form" onsubmit="handleSaveProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="hidden" id="edit-product-id" value="" />
+          
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ឈ្មោះទំនិញ *</label>
+            <input type="text" id="prod-title" required placeholder="ឧ. បង្រៀនធ្វើ Logo VIP ឬ Netflix 4K" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ប្រភេទទំនិញ (Category) *</label>
+            <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white">
+              <option value="vip_course">មេរៀន VIP (VIP Course)</option>
+              <option value="telegram">ដំឡើង Member Telegram</option>
+              <option value="mod_ff">Mod Free Fire (អាចដាក់វីដេអូបាន)</option>
+              <option value="topup_ff">Update TopUp Free Fire</option>
+              <option value="digital">ទំនិញឌីជីថលផ្សេងៗ (SelectStoreKH)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">តម្លៃមូលដ្ឋាន ($ USD) *</label>
+            <input type="number" step="0.01" id="prod-price" required placeholder="5.00" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Badge / ស្លាកសម្គាល់</label>
+            <input type="text" id="prod-badge" placeholder="ឧ. ត្រូវការ Owner អនុញ្ញាត / VIP / Hot" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ការពិពណ៌នាអំពីទំនិញ *</label>
+            <textarea id="prod-desc" rows="2" required placeholder="សរសេរព័ត៌មានលម្អិតអំពីទំនិញ..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-amber-400 mb-1">
+              <i class="fa-solid fa-lock"></i> Link សម្ងាត់ (ផ្ញើឲ្យភ្ញៀវពេល Owner អនុញ្ញាតរួច)
+            </label>
+            <input type="url" id="prod-secret-link" placeholder="https://t.me/+..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-amber-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-rose-400 mb-1">
+              <i class="fa-solid fa-video"></i> Link វីដេអូលេង (សម្រាប់ Mod Free Fire - YouTube ឬ MP4)
+            </label>
+            <input type="url" id="prod-video-url" placeholder="https://www.youtube.com/embed/... ឬ .mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-rose-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ព័ត៌មានដែលភ្ញៀវត្រូវបំពេញពេលទិញ (Input Label)</label>
+            <input type="text" id="prod-input-label" placeholder="ឧ. Link Group/Channel Telegram ឬ UID Free Fire (ទុកទំនេរបើមិនចាំបាច់)" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">កញ្ចប់តម្លៃបន្ថែម (Packages - ទម្រង់: ឈ្មោះ:តម្លៃ | ឈ្មោះ:តម្លៃ)</label>
+            <input type="text" id="prod-packages" placeholder="ឧ. 100 Diamonds:1.00 | 310 Diamonds:3.00" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+
+          <div class="md:col-span-2 flex items-center gap-3 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm transition">
+              <i class="fa-solid fa-save mr-1"></i> រក្សាទុកទំនិញ
+            </button>
+            <button type="button" onclick="resetProductForm()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-semibold transition">
+              សម្អាត (Reset)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Products List for Edit/Delete -->
+      <div class="space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-white">ទំនិញទាំងអស់ក្នុងហាង (អាចកែប្រែ ឬ លុបបាន)</h3>
+        <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 3: Send Announcements to Customers -->
+    <div id="admin-tab-announcements" class="hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-gray-700 max-w-2xl">
+        <h3 class="text-base sm:text-lg font-bold text-amber-400 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> បញ្ជូនដំណឹងថ្មីទៅកាន់ភ្ញៀវទាំងអស់
+        </h3>
+        <form onsubmit="handleSendAnnouncement(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ចំណងជើងដំណឹង</label>
+            <input type="text" id="ann-title" required placeholder="ឧ. ប្រូម៉ូសិនពិសេស! ដំឡើង Member Telegram ថែមជូនភ្លាមៗ" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-amber-500 focus:outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">ខ្លឹមសារដំណឹងលម្អិត</label>
+            <textarea id="ann-message" rows="3" required placeholder="សរសេរសារជូនដំណឹងទៅកាន់អតិថិជន..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-amber-500 focus:outline-none text-sm text-white"></textarea>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-gray-950 font-bold text-sm hover:opacity-95 transition">
+            <i class="fa-solid fa-bullhorn mr-1"></i> បង្ហោះដំណឹងឥឡូវនេះ
+          </button>
+        </form>
+      </div>
+
+      <div class="space-y-3 max-w-2xl">
+        <h4 class="text-sm font-bold text-gray-300">ប្រវត្តិដំណឹងដែលបានផ្ញើ</h4>
+        <div id="admin-announcements-list" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 4: KHQR Image Settings -->
+    <div id="admin-tab-khqr" class="hidden">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-gray-700 max-w-xl space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-qrcode text-red-500"></i> កំណត់រូបភាព KHQR សម្រាប់ភ្ញៀវស្កេនបង់ប្រាក់
+        </h3>
+        <p class="text-xs text-gray-400">
+          Owner អាចបញ្ចូលរូបភាព KHQR ពិតប្រាកដរបស់ហាង (ABA / ACLEDA / Wing KHQR) ដើម្បីឲ្យភ្ញៀវស្កេនបង់ប្រាក់ពេល Order។
+        </p>
+        <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 flex flex-col items-center">
+          <img id="admin-khqr-preview" src="" alt="KHQR Preview" class="w-56 h-auto rounded-xl border border-gray-700 object-contain bg-white p-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">ជ្រើសរើសរូបភាព KHQR ថ្មី (PNG / JPG)</label>
+          <input type="file" accept="image/*" onchange="handleUploadKhqr(event)" class="w-full text-xs text-gray-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500 file:text-gray-950 hover:file:bg-cyan-400 cursor-pointer" />
+        </div>
+        <button onclick="resetDefaultKhqr()" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300">
+          ប្រើកាត KHQR ដើមរបស់ប្រព័ន្ធ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. AUTH MODAL (Login with Username + Gmail/iCloud) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 border border-gray-700 relative shadow-2xl">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-600 mx-auto flex items-center justify-center mb-3 shadow-lg">
+          <i class="fa-solid fa-user-shield text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-white">ចូលប្រើប្រាស់វេបសាយ</h3>
+        <p class="text-xs text-gray-400 mt-1">សូមបញ្ចូល Username និង Gmail ឬ iCloud របស់អ្នកដើម្បីបន្ត</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">Username របស់អ្នក *</label>
+          <div class="relative">
+            <i class="fa-solid fa-at absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="login-username" required placeholder="ឧ. @sokha_gaming" class="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">Gmail ឬ iCloud Email *</label>
+          <div class="relative">
+            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="email" id="login-email" required placeholder="example@gmail.com ឬ @icloud.com" class="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1">* គាំទ្រគណនី @gmail.com និង @icloud.com</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition">
+          ចូលគណនីឥឡូវនេះ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. CHECKOUT & KHQR PAYMENT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-7 border border-gray-700 relative shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('checkout-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-4">
+        <i class="fa-solid fa-cart-shopping text-cyan-400"></i> បញ្ជាទិញទំនិញ & បង់ប្រាក់ KHQR
+      </h3>
+
+      <!-- Customer Account Info Banner -->
+      <div class="p-3 rounded-xl bg-gray-900/90 border border-gray-800 flex items-center justify-between text-xs mb-4">
+        <div>
+          <span class="text-gray-400">គណនីអ្នកទិញ៖</span>
+          <span id="checkout-user-name" class="font-bold text-cyan-400 ml-1"></span>
+        </div>
+        <span id="checkout-user-email" class="text-gray-400"></span>
+      </div>
+
+      <form onsubmit="handleSubmitOrder(event)" class="space-y-4">
+        <!-- Selected Product Summary -->
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-gray-900 to-gray-800/80 border border-gray-700">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="checkout-prod-cat" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400"></span>
+              <h4 id="checkout-prod-title" class="text-base font-bold text-white mt-1"></h4>
+              <p id="checkout-prod-desc" class="text-xs text-gray-400 mt-0.5"></p>
+            </div>
+            <div class="text-right shrink-0">
+              <p id="checkout-price-usd" class="text-xl font-extrabold text-amber-400">$0.00</p>
+              <p id="checkout-price-khr" class="text-xs text-gray-400">0 ៛</p>
+            </div>
+          </div>
+
+          <!-- Package Selector (if product has packages like Telegram Members or TopUp FF) -->
+          <div id="checkout-packages-wrapper" class="hidden mt-3 pt-3 border-t border-gray-700">
+            <label class="block text-xs font-bold text-cyan-400 mb-2">ជ្រើសរើសកញ្ចប់ (Select Package) *</label>
+            <div id="checkout-packages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Required Customer Input (e.g., Telegram Link or Game UID) -->
+        <div id="checkout-custom-input-wrapper" class="hidden">
+          <label id="checkout-custom-label" class="block text-xs font-bold text-amber-400 mb-1.5"></label>
+          <input type="text" id="checkout-custom-input" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white" />
+        </div>
+
+        <!-- KHQR Payment Box -->
+        <div class="rounded-2xl overflow-hidden border border-red-500/40 bg-white text-gray-900 shadow-lg">
+          <div class="bg-[#e1232e] text-white py-2 px-4 flex items-center justify-between">
+            <span class="font-black tracking-wider text-sm">KHQR</span>
+            <span class="text-xs font-semibold">ស្កេនបង់ប្រាក់ភ្លាមៗ</span>
+          </div>
+          <div class="p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-40 h-40 shrink-0 bg-gray-50 rounded-xl border border-gray-200 p-2 flex items-center justify-center">
+              <img id="checkout-khqr-img" src="" alt="KHQR Payment" class="w-full h-full object-contain" />
+            </div>
+            <div class="space-y-1.5 text-center sm:text-left">
+              <p class="text-xs font-bold text-gray-500 uppercase">ឈ្មោះគណនីទទួលប្រាក់</p>
+              <p class="text-base font-extrabold text-gray-900">HENG STORE x SAK STORE</p>
+              <p class="text-xs text-gray-600">ចំនួនទឹកប្រាក់ត្រូវបង់៖ <span id="khqr-amount-badge" class="font-extrabold text-[#e1232e] text-sm">$0.00</span></p>
+              <p class="text-[11px] text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg font-medium">
+                <i class="fa-solid fa-circle-info"></i> បន្ទាប់ពីបង់ប្រាក់រួច សូមថតរូបវិក្កយបត្រ (Receipt) ផ្ញើខាងក្រោមដើម្បីឲ្យ Owner ពិនិត្យ!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Receipt Upload Input -->
+        <div>
+          <label class="block text-xs font-bold text-white mb-1.5">
+            <i class="fa-solid fa-receipt text-emerald-400 mr-1"></i> បញ្ចូលរូបភាពវិក្កយបត្របង់ប្រាក់ (Upload Receipt) *
+          </label>
+          <input type="file" id="receipt-file-input" accept="image/*" required onchange="previewReceipt(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-gray-950 hover:file:bg-emerald-400 cursor-pointer bg-gray-900 rounded-xl border border-gray-700" />
+          <div id="receipt-preview-box" class="hidden mt-2 p-2 rounded-xl bg-gray-900 border border-gray-700 text-center">
+            <img id="receipt-preview-img" src="" alt="Receipt Preview" class="max-h-40 mx-auto rounded-lg object-contain" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-gray-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> បញ្ជាក់ការបញ្ជាទិញ & ផ្ញើវិក្កយបត្រ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ORDER CONFIRMATION POPUP (Shows Account Name, Order ID, Product, Price) -->
+  <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-emerald-500/40 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-3xl">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-white">ការបញ្ជាទិញបានជោគជ័យ!</h3>
+      <p class="text-xs text-gray-300">វិក្កយបត្ររបស់អ្នកត្រូវបានបញ្ជូនទៅកាន់ Owner ដើម្បីពិនិត្យ និងអនុញ្ញាត។</p>
+
+      <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 text-left space-y-2.5 text-xs sm:text-sm">
+        <div class="flex justify-between">
+          <span class="text-gray-400">ឈ្មោះគណនី៖</span>
+          <span id="succ-account" class="font-bold text-white"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-400">លេខទំនិញ (Order ID)៖</span>
+          <div class="flex items-center gap-2">
+            <span id="succ-order-id" class="font-extrabold text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-lg border border-cyan-500/30"></span>
+            <button onclick="copyOrderId()" class="text-gray-400 hover:text-white" title="Copy Order ID"><i class="fa-regular fa-copy"></i></button>
+          </div>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">ឈ្មោះទំនិញ៖</span>
+          <span id="succ-product" class="font-semibold text-gray-200 text-right max-w-[60%]"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">តម្លៃសរុប៖</span>
+          <span id="succ-price" class="font-extrabold text-amber-400"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">ស្ថានភាព៖</span>
+          <span class="text-amber-400 font-semibold">កំពុងរង់ចាំ Owner អនុញ្ញាត</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('order-success-modal'); openOrderCheckModal();" class="flex-1 py-2.5 rounded-xl bg-cyan-500 text-gray-950 font-bold text-xs sm:text-sm">
+          ទៅកាន់កន្លែងឆែក Order
+        </button>
+        <button onclick="closeModal('order-success-modal')" class="px-4 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-semibold text-xs sm:text-sm">
+          បិទ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHECK ORDER MODAL (កន្លែងឆែក Order ត្រូវការលេខអីវ៉ាន់) -->
+  <div id="order-check-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-7 border border-gray-700 relative shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('order-check-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-magnifying-glass text-cyan-400"></i> កន្លែងឆែក Order របស់អ្នក
+      </h3>
+      <p class="text-xs text-gray-400 mb-4">បញ្ចូល <span class="text-cyan-400 font-bold">លេខទំនិញ (Order ID)</span> ដើម្បីពិនិត្យស្ថានភាព និងទទួលយក Link មេរៀន VIP នៅពេល Owner អនុញ្ញាតរួច។</p>
+
+      <!-- Search by Order ID -->
+      <div class="flex gap-2 mb-5">
+        <input type="text" id="check-order-input" placeholder="បញ្ចូលលេខទំនិញ ឧ. HS-1001" class="flex-1 px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 focus:border-cyan-500 focus:outline-none text-sm text-white uppercase" />
+        <button onclick="searchOrderById()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shrink-0">
+          ឆែកឥឡូវនេះ
+        </button>
+      </div>
+
+      <!-- Search Result Box -->
+      <div id="order-search-result" class="mb-5"></div>
+
+      <!-- My Recent Orders List (If logged in) -->
+      <div id="my-orders-section" class="border-t border-gray-800 pt-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">ប្រវត្តិ Order របស់គណនីអ្នក</h4>
+        <div id="my-orders-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MOD FREE FIRE VIDEO PLAYER MODAL -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 border border-rose-500/40 relative shadow-2xl">
+      <button onclick="closeVideoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="video-modal-title" class="text-base sm:text-lg font-bold text-white mb-3 pr-10 flex items-center gap-2">
+        <i class="fa-solid fa-circle-play text-rose-500"></i> វីដេអូបង្ហាញ Mod Free Fire
+      </h3>
+      <div id="video-player-container" class="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-gray-800 flex items-center justify-center">
+        <!-- Video injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. RECEIPT VIEWER MODAL (For Owners) -->
+  <div id="receipt-viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-5 border border-gray-700 relative text-center">
+      <button onclick="closeModal('receipt-viewer-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-base font-bold text-white mb-3">រូបភាពវិក្កយបត្របង់ប្រាក់</h3>
+      <img id="full-receipt-img" src="" alt="Full Receipt" class="max-h-[70vh] mx-auto rounded-xl border border-gray-700 object-contain" />
+    </div>
+  </div>
+
+  <!-- 7. NOTIFICATIONS MODAL -->
+  <div id="notifications-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border border-gray-700 relative">
+      <button onclick="closeModal('notifications-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-white flex items-center gap-2 mb-4">
+        <i class="fa-solid fa-bell text-amber-400"></i> សេចក្តីជូនដំណឹងពី Owner
+      </h3>
+      <div id="public-notifications-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-gray-800/80 bg-gray-950/80 py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-white text-sm">HENG STORE x SAK STORE</p>
+        <p class="mt-0.5">ហាងលក់ទំនិញឌីជីថល មេរៀន VIP និងសេវាកម្មហ្គេមឈានមុខគេនៅកម្ពុជា</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <span>Owner 1: <strong class="text-cyan-400">@ItUknowSakyzZ</strong></span>
+        <span>Owner 2: <strong class="text-purple-400">@heng_king_bot</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== 1. OWNERS & DEFAULT DATA ====================
+    const OWNERS = [
+      { username: '@ItUknowSakyzZ', email: 'noupunhasak07@gmail.com', role: 'Owner ទី១ (Sak Store)' },
+      { username: '@heng_king_bot', email: 'lyly677689@gmail.com', role: 'Owner ទី២ (Heng Store)' }
+    ];
+
+    // Default KHQR SVG Data URI (Styled authentic KHQR placeholder until Owner uploads real photo)
+    const DEFAULT_KHQR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="16" fill="#ffffff"/>
+        <rect x="16" y="16" width="208" height="208" rx="12" fill="none" stroke="#e1232e" stroke-width="4"/>
+        <rect x="36" y="36" width="52" height="52" fill="none" stroke="#111827" stroke-width="8"/>
+        <rect x="50" y="50" width="24" height="24" fill="#111827"/>
+        <rect x="152" y="36" width="52" height="52" fill="none" stroke="#111827" stroke-width="8"/>
+        <rect x="166" y="50" width="24" height="24" fill="#111827"/>
+        <rect x="36" y="152" width="52" height="52" fill="none" stroke="#111827" stroke-width="8"/>
+        <rect x="50" y="166" width="24" height="24" fill="#111827"/>
+        <circle cx="120" cy="120" r="22" fill="#e1232e"/>
+        <text x="120" y="125" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">KHQR</text>
+        <rect x="104" y="42" width="12" height="12" fill="#111827"/>
+        <rect x="124" y="64" width="12" height="12" fill="#111827"/>
+        <rect x="42" y="104" width="12" height="12" fill="#111827"/>
+        <rect x="66" y="124" width="12" height="12" fill="#111827"/>
+        <rect x="156" y="106" width="14" height="14" fill="#111827"/>
+        <rect x="182" y="124" width="14" height="14" fill="#111827"/>
+        <rect x="106" y="156" width="14" height="14" fill="#111827"/>
+        <rect x="134" y="176" width="14" height="14" fill="#111827"/>
+        <rect x="164" y="164" width="32" height="32" fill="#111827"/>
+      </svg>
+    `);
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        title: 'បង្រៀនធ្វើ Logo VIP (VIP Course)',
+        category: 'vip_course',
+        price: 5.00,
+        badge: 'ត្រូវការ Owner អនុញ្ញាត',
+        description: 'វគ្គសិក្សាបង្រៀនរចនា Logo បែប Gaming & Store កម្រិត VIP ពីមូលដ្ឋានគ្រឹះរហូតដល់ស្ទាត់ជំនាញ។ ពេលទិញរួចត្រូវរង់ចាំ Owner អនុញ្ញាតដើម្បីទទួលបាន Link ចូលគ្រុប។',
+        secretLink: 'https://t.me/+S7UMNwWlHbU3NWY1',
+        videoUrl: '',
+        inputLabel: 'ឈ្មោះ Telegram របស់អ្នក (ឧ. @username)',
+        packages: []
+      },
+      {
+        id: 'prod-2',
+        title: 'ទិញមេរៀន Free Fire + Roblox VIP',
+        category: 'vip_course',
+        price: 7.00,
+        badge: 'ត្រូវការ Owner អនុញ្ញាត',
+        description: 'មេរៀនពិសេសសម្រាប់អ្នកលេង Free Fire និង Roblox ពេញលេញ។ ទិញរួចផ្ញើវិក្កយបត្រ ហើយរង់ចាំ Owner អនុញ្ញាតដើម្បីបើក Link ចូលគ្រុបមេរៀន។',
+        secretLink: 'https://t.me/+1jds8s207-JjOTk9',
+        videoUrl: '',
+        inputLabel: 'ឈ្មោះ Telegram របស់អ្នក (ឧ. @username)',
+        packages: []
+      },
+      {
+        id: 'prod-3',
+        title: '⚡️ដំឡើង Member Telegram (ធានាមិនធ្លាក់វិញ ✅)',
+        category: 'telegram',
+        price: 0.50,
+        badge: 'ធានាមិនធ្លាក់ 100%',
+        description: 'សេវាកម្មបង្កើនសមាជិក Group & Channel Telegram លឿនរហ័ស មានថែមជូន Member ឥតគិតថ្លៃគ្រប់កញ្ចប់។ ត្រូវការ Link Group ឬ Channel របស់អ្នក។',
+        secretLink: '',
+        videoUrl: '',
+        inputLabel: 'ដាក់ Link Group ឬ Channel Telegram របស់អ្នក *',
+        packages: [
+          { name: '🌏 250 Group & Channel (Free 15 member)', price: 0.50 },
+          { name: '🌏 500 Group & Channel (Free 50 member)', price: 1.00 },
+          { name: '🌏 1k Group & Channel (Free 100 member)', price: 2.00 },
+          { name: '🌏 5k Group & Channel (Free 500 Member)', price: 8.00 },
+          { name: '🌏 10K Group & Channel (Free 1000 member)', price: 15.00 }
+        ]
+      },
+      {
+        id: 'prod-4',
+        title: 'Mod Free Fire VIP (មានវីដេអូបង្ហាញ)',
+        category: 'mod_ff',
+        price: 10.00,
+        badge: 'MOD VIP + VIDEO',
+        description: 'Mod Free Fire ជំនាន់ថ្មីចុងក្រោយ មុខងារពិសេសៗ ការពារសុវត្ថិភាពខ្ពស់។ អាចចុចមើលវីដេអូលេងសាកល្បងបានផ្ទាល់!',
+        secretLink: 'https://t.me/ItUknowSakyzZ',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        inputLabel: 'ប្រភេទទូរស័ព្ទ (Android / iOS) និង Telegram របស់អ្នក',
+        packages: []
+      },
+      {
+        id: 'prod-5',
+        title: 'Update TopUp Free Fire (បញ្ចូលពេជ្ររហ័ស)',
+        category: 'topup_ff',
+        price: 1.00,
+        badge: 'UPDATE TOPUP',
+        description: 'សេវាកម្មបញ្ចូលពេជ្រ Free Fire តម្លៃពិសេស ខុសគ្នាពី Mod Free Fire។ គ្រាន់តែដាក់ Player UID ពេជ្រចូលគណនីភ្លាមៗ!',
+        secretLink: '',
+        videoUrl: '',
+        inputLabel: 'បញ្ចូល Player UID Free Fire របស់អ្នក *',
+        packages: [
+          { name: '💎 100 Diamonds', price: 1.00 },
+          { name: '💎 310 Diamonds', price: 3.00 },
+          { name: '💎 520 Diamonds', price: 5.00 },
+          { name: '💎 1060 Diamonds', price: 10.00 }
+        ]
+      },
+      {
+        id: 'prod-6',
+        title: 'Netflix Premium 4K UHD (1 ខែ)',
+        category: 'digital',
+        price: 3.50,
+        badge: 'SelectStore Edition',
+        description: 'គណនី Netflix 4K Ultra HD មើលរឿងច្បាស់ត្រជាក់ភ្នែក គ្មានការរំខាន ធានាពេញ 30 ថ្ងៃ។',
+        secretLink: '',
+        videoUrl: '',
+        inputLabel: 'Telegram សម្រាប់ទទួលគណនី',
+        packages: []
+      },
+      {
+        id: 'prod-7',
+        title: 'YouTube Premium + YouTube Music',
+        category: 'digital',
+        price: 2.00,
+        badge: 'SelectStore Edition',
+        description: 'មើលវីដេអូ YouTube គ្មានពាណិជ្ជកម្មរំខាន និងអាចចាក់ភ្លេងបិទអេក្រង់បាន។',
+        secretLink: '',
+        videoUrl: '',
+        inputLabel: 'Email ដែលត្រូវដំឡើង Premium',
+        packages: []
+      },
+      {
+        id: 'prod-8',
+        title: 'Canva Pro VIP & CapCut Pro',
+        category: 'digital',
+        price: 2.50,
+        badge: 'HOT DIGITAL',
+        description: 'ប្រើប្រាស់មុខងារ Pro ទាំងអស់សម្រាប់កាត់តវីដេអូ និងរចនារូបភាព។',
+        secretLink: '',
+        videoUrl: '',
+        inputLabel: 'Email ឬ Telegram របស់អ្នក',
+        packages: [
+          { name: 'Canva Pro Invite (1 ឆ្នាំ)', price: 1.50 },
+          { name: 'CapCut Pro Account (1 ខែ)', price: 2.50 }
+        ]
+      }
+    ];
+
+    const DEFAULT_ANNOUNCEMENTS = [
+      {
+        id: 'ann-1',
+        title: 'ស្វាគមន៍មកកាន់ HENG STORE x SAK STORE!',
+        message: 'ហាងយើងខ្ញុំមានលក់មេរៀន VIP ធ្វើ Logo, មេរៀន Free Fire+Roblox, ដំឡើង Member Telegram ធានាមិនធ្លាក់, Mod Free Fire និង Update TopUp Free Fire 24 ម៉ោង!',
+        author: '@ItUknowSakyzZ & @heng_king_bot',
+        date: 'ថ្ងៃនេះ'
+      }
+    ];
+
+    // ==================== 2. APPLICATION STATE ====================
+    let state = {
+      currentUser: JSON.parse(localStorage.getItem('hs_current_user')) || null,
+      products: JSON.parse(localStorage.getItem('hs_products')) || DEFAULT_PRODUCTS,
+      orders: JSON.parse(localStorage.getItem('hs_orders')) || [],
+      announcements: JSON.parse(localStorage.getItem('hs_announcements')) || DEFAULT_ANNOUNCEMENTS,
+      khqrImage: localStorage.getItem('hs_khqr_image') || DEFAULT_KHQR_SVG,
+      selectedCategory: 'all',
+      checkoutProduct: null,
+      selectedPackage: null,
+      receiptBase64: ''
+    };
+
+    function saveState() {
+      localStorage.setItem('hs_current_user', JSON.stringify(state.currentUser));
+      localStorage.setItem('hs_products', JSON.stringify(state.products));
+      localStorage.setItem('hs_orders', JSON.stringify(state.orders));
+      localStorage.setItem('hs_announcements', JSON.stringify(state.announcements));
+      localStorage.setItem('hs_khqr_image', state.khqrImage);
+    }
+
+    // ==================== 3. AUTHENTICATION & OWNER CHECK ====================
+    function isOwner(user) {
+      if (!user) return false;
+      const uName = user.username.trim().toLowerCase();
+      const uMail = user.email.trim().toLowerCase();
+      return OWNERS.some(o => o.username.toLowerCase() === uName && o.email.toLowerCase() === uMail);
+    }
+
+    function getOwnerInfo(user) {
+      if (!user) return null;
+      const uName = user.username.trim().toLowerCase();
+      const uMail = user.email.trim().toLowerCase();
+      return OWNERS.find(o => o.username.toLowerCase() === uName && o.email.toLowerCase() === uMail);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      let username = document.getElementById('login-username').value.trim();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+
+      if (!username.startsWith('@')) {
+        username = '@' + username;
+      }
+
+      if (!email.endsWith('@gmail.com') && !email.endsWith('@icloud.com')) {
+        showToast('សូមប្រើប្រាស់គណនី @gmail.com ឬ @icloud.com ប៉ុណ្ណោះ!', 'error');
+        return;
+      }
+
+      state.currentUser = { username, email };
+      saveState();
+      updateAuthUI();
+      closeModal('auth-modal');
+
+      const ownerObj = getOwnerInfo(state.currentUser);
+      if (ownerObj) {
+        showToast(`សូមស្វាគមន៍ ${ownerObj.role} (${username})! អ្នកអាចបើក Owner Panel បានហើយ។`, 'success');
+      } else {
+        showToast(`ចូលគណនីជោគជ័យ៖ ${username}`, 'success');
+      }
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      saveState();
+      updateAuthUI();
+      switchMainView('store');
+      showToast('បានចាកចេញពីគណនីរួចរាល់', 'info');
+    }
+
+    function updateAuthUI() {
+      const navArea = document.getElementById('user-nav-area');
+      const ownerBtn = document.getElementById('owner-panel-btn');
+
+      if (state.currentUser) {
+        const ownerObj = getOwnerInfo(state.currentUser);
+        if (ownerObj) {
+          ownerBtn.classList.remove('hidden');
+          ownerBtn.classList.add('flex');
+          document.getElementById('active-owner-badge').textContent = `${ownerObj.username} (${ownerObj.role})`;
+        } else {
+          ownerBtn.classList.add('hidden');
+          ownerBtn.classList.remove('flex');
+        }
+
+        navArea.innerHTML = `
+          <div class="flex items-center gap-2 bg-gray-800/90 border border-gray-700 px-3 py-1.5 rounded-xl">
+            <div class="text-right hidden sm:block">
+              <p class="text-xs font-bold text-white leading-tight">${escapeHtml(state.currentUser.username)}</p>
+              <p class="text-[10px] text-cyan-400 leading-tight">${escapeHtml(state.currentUser.email)}</p>
+            </div>
+            <button onclick="handleLogout()" title="ចាកចេញ" class="p-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs transition">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        ownerBtn.classList.add('hidden');
+        ownerBtn.classList.remove('flex');
+        navArea.innerHTML = `
+          <button onclick="openAuthModal()" class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>ចូលគណនី</span>
+          </button>
+        `;
+      }
+    }
+
+    // ==================== 4. STOREFRONT RENDERING ====================
+    function getCategoryMeta(cat) {
+      const map = {
+        vip_course: { label: 'មេរៀន VIP', color: 'text-amber-400 bg-amber-500/15 border-amber-500/30', icon: 'fa-graduation-cap' },
+        telegram: { label: 'Telegram Service', color: 'text-sky-400 bg-sky-500/15 border-sky-500/30', icon: 'fa-brands fa-telegram' },
+        mod_ff: { label: 'Mod Free Fire', color: 'text-rose-400 bg-rose-500/15 border-rose-500/30', icon: 'fa-gamepad' },
+        topup_ff: { label: 'Update TopUp FF', color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30', icon: 'fa-gem' },
+        digital: { label: 'ឌីជីថលផ្សេងៗ', color: 'text-purple-400 bg-purple-500/15 border-purple-500/30', icon: 'fa-box-open' }
+      };
+      return map[cat] || map.digital;
+    }
+
+    function filterCategory(cat) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-cyan-500 text-gray-950 shadow-lg shadow-cyan-500/25';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700';
+        }
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchQuery = p.title.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 glass-panel rounded-2xl border border-gray-800">
+            <i class="fa-solid fa-box-open text-4xl text-gray-600 mb-3"></i>
+            <p class="text-gray-400 text-sm">មិនមានទំនិញដែលអ្នកស្វែងរកទេ</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => {
+        const meta = getCategoryMeta(prod.category);
+        const hasPackages = prod.packages && prod.packages.length > 0;
+        const priceDisplay = hasPackages ? `ចាប់ពី $${Number(prod.price).toFixed(2)}` : `$${Number(prod.price).toFixed(2)}`;
+        const khrDisplay = `${Math.round(prod.price * 4000).toLocaleString()} ៛`;
+
+        return `
+          <div class="glass-panel rounded-2xl border border-gray-800 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1 shadow-lg">
+            <!-- Card Top Visual Header -->
+            <div>
+              <div class="relative h-36 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-4 flex flex-col justify-between border-b border-gray-800">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 ${meta.color}">
+                    <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                  </span>
+                  ${prod.badge ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold">${escapeHtml(prod.badge)}</span>` : ''}
+                </div>
+
+                <div class="flex items-end justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-gray-950/80 border border-gray-700 flex items-center justify-center text-2xl text-cyan-400 group-hover:scale-110 transition">
+                    <i class="fa-solid ${meta.icon}"></i>
+                  </div>
+                  ${prod.videoUrl ? `
+                    <button onclick="openVideoModal('${prod.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-rose-600/30 animate-pulse">
+                      <i class="fa-solid fa-play"></i> មើលវីដេអូលេង
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-4 space-y-2.5">
+                <h3 class="text-base font-bold text-white leading-snug group-hover:text-cyan-400 transition">
+                  ${escapeHtml(prod.title)}
+                </h3>
+                <p class="text-xs text-gray-400 line-clamp-3 leading-relaxed">
+                  ${escapeHtml(prod.description)}
+                </p>
+
+                ${hasPackages ? `
+                  <div class="pt-1 space-y-1">
+                    <p class="text-[11px] font-semibold text-cyan-400">កញ្ចប់សេវាកម្ម៖</p>
+                    <div class="max-h-24 overflow-y-auto space-y-1 pr-1">
+                      ${prod.packages.map(pkg => `
+                        <div class="flex justify-between text-[11px] bg-gray-900/90 px-2.5 py-1 rounded-lg border border-gray-800">
+                          <span class="text-gray-300 truncate pr-2">${escapeHtml(pkg.name)}</span>
+                          <span class="font-bold text-amber-400 shrink-0">$${Number(pkg.price).toFixed(2)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${prod.secretLink ? `
+                  <div class="flex items-center gap-1.5 text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>ទទួលបាន Link គ្រុប VIP ពេល Owner អនុញ្ញាត</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="p-4 pt-2 border-t border-gray-800/80 flex items-center justify-between gap-3 bg-gray-900/40">
+              <div>
+                <p class="text-base font-extrabold text-amber-400">${priceDisplay}</p>
+                <p class="text-[11px] text-gray-500">${khrDisplay}</p>
+              </div>
+              <button onclick="openCheckout('${prod.id}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-cyan-500/20 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-cart-plus"></i> ទិញឥឡូវនេះ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 5. CHECKOUT & ORDER SUBMISSION ====================
+    function openCheckout(productId) {
+      if (!state.currentUser) {
+        showToast('សូមចូលគណនី (Username + Gmail/iCloud) ជាមុនសិនមុននឹងទិញទំនិញ!', 'error');
+        openAuthModal();
+        return;
+      }
+
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      state.checkoutProduct = prod;
+      state.receiptBase64 = '';
+      document.getElementById('receipt-file-input').value = '';
+      document.getElementById('receipt-preview-box').classList.add('hidden');
+
+      document.getElementById('checkout-user-name').textContent = state.currentUser.username;
+      document.getElementById('checkout-user-email').textContent = state.currentUser.email;
+
+      const meta = getCategoryMeta(prod.category);
+      document.getElementById('checkout-prod-cat').textContent = meta.label;
+      document.getElementById('checkout-prod-title').textContent = prod.title;
+      document.getElementById('checkout-prod-desc').textContent = prod.description;
+      document.getElementById('checkout-khqr-img').src = state.khqrImage;
+
+      // Custom Input Field
+      const customWrapper = document.getElementById('checkout-custom-input-wrapper');
+      const customInput = document.getElementById('checkout-custom-input');
+      if (prod.inputLabel) {
+        customWrapper.classList.remove('hidden');
+        document.getElementById('checkout-custom-label').textContent = prod.inputLabel;
+        customInput.required = true;
+        customInput.value = '';
+        customInput.placeholder = prod.inputLabel;
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+
+      // Packages
+      const pkgWrapper = document.getElementById('checkout-packages-wrapper');
+      const pkgList = document.getElementById('checkout-packages-list');
+      if (prod.packages && prod.packages.length > 0) {
+        pkgWrapper.classList.remove('hidden');
+        state.selectedPackage = prod.packages[0];
+        pkgList.innerHTML = prod.packages.map((pkg, idx) => `
+          <button type="button" onclick="selectCheckoutPackage(${idx})" id="pkg-opt-${idx}" class="pkg-opt-btn text-left p-2.5 rounded-xl border text-xs transition ${idx === 0 ? 'border-cyan-500 bg-cyan-500/15 text-white font-bold' : 'border-gray-700 bg-gray-900 text-gray-300'}">
+            <div class="truncate">${escapeHtml(pkg.name)}</div>
+            <div class="text-amber-400 font-extrabold mt-0.5">$${Number(pkg.price).toFixed(2)}</div>
+          </button>
+        `).join('');
+        updateCheckoutPrice(state.selectedPackage.price);
+      } else {
+        pkgWrapper.classList.add('hidden');
+        state.selectedPackage = null;
+        updateCheckoutPrice(prod.price);
+      }
+
+      openModal('checkout-modal');
+    }
+
+    function selectCheckoutPackage(idx) {
+      const pkg = state.checkoutProduct.packages[idx];
+      state.selectedPackage = pkg;
+      document.querySelectorAll('.pkg-opt-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'pkg-opt-btn text-left p-2.5 rounded-xl border text-xs transition border-cyan-500 bg-cyan-500/15 text-white font-bold';
+        } else {
+          btn.className = 'pkg-opt-btn text-left p-2.5 rounded-xl border text-xs transition border-gray-700 bg-gray-900 text-gray-300';
+        }
+      });
+      updateCheckoutPrice(pkg.price);
+    }
+
+    function updateCheckoutPrice(price) {
+      const num = Number(price);
+      document.getElementById('checkout-price-usd').textContent = `$${num.toFixed(2)}`;
+      document.getElementById('checkout-price-khr').textContent = `${Math.round(num * 4000).toLocaleString()} ៛`;
+      document.getElementById('khqr-amount-badge').textContent = `$${num.toFixed(2)} (${Math.round(num * 4000).toLocaleString()} ៛)`;
+    }
+
+    function previewReceipt(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.receiptBase64 = evt.target.result;
+        document.getElementById('receipt-preview-img').src = state.receiptBase64;
+        document.getElementById('receipt-preview-box').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSubmitOrder(e) {
+      e.preventDefault();
+      if (!state.receiptBase64) {
+        showToast('សូមបញ្ចូលរូបភាពវិក្កយបត្របង់ប្រាក់ជាមុនសិន!', 'error');
+        return;
+      }
+
+      const prod = state.checkoutProduct;
+      const pkg = state.selectedPackage;
+      const finalPrice = pkg ? Number(pkg.price) : Number(prod.price);
+      const itemTitle = pkg ? `${prod.title} [${pkg.name}]` : prod.title;
+      const customNote = document.getElementById('checkout-custom-input').value.trim();
+
+      const orderId = 'HS-' + (1001 + state.orders.length);
+      const newOrder = {
+        orderId,
+        username: state.currentUser.username,
+        email: state.currentUser.email,
+        productId: prod.id,
+        productTitle: itemTitle,
+        price: finalPrice,
+        customerInput: customNote,
+        receiptImage: state.receiptBase64,
+        secretLink: prod.secretLink || '',
+        status: 'pending', // pending | approved | rejected
+        approvedBy: '',
+        createdAt: new Date().toLocaleString('km-KH')
+      };
+
+      state.orders.unshift(newOrder);
+      saveState();
+
+      closeModal('checkout-modal');
+
+      // Populate Order Confirmation Popup (Account Name, Order ID, Product, Price)
+      document.getElementById('succ-account').textContent = `${newOrder.username} (${newOrder.email})`;
+      document.getElementById('succ-order-id').textContent = newOrder.orderId;
+      document.getElementById('succ-product').textContent = newOrder.productTitle;
+      document.getElementById('succ-price').textContent = `$${newOrder.price.toFixed(2)}`;
+      openModal('order-success-modal');
+    }
+
+    function copyOrderId() {
+      const text = document.getElementById('succ-order-id').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`បានចម្លងលេខទំនិញ ${text}`, 'success');
+    }
+
+    // ==================== 6. ORDER TRACKING (កន្លែងឆែក ORDER) ====================
+    function openOrderCheckModal() {
+      document.getElementById('order-search-result').innerHTML = '';
+      renderMyOrdersList();
+      openModal('order-check-modal');
+    }
+
+    function searchOrderById() {
+      const inputId = document.getElementById('check-order-input').value.trim().toUpperCase();
+      const resultBox = document.getElementById('order-search-result');
+
+      if (!inputId) {
+        showToast('សូមបញ្ចូលលេខទំនិញ (ឧ. HS-1001)', 'error');
+        return;
+      }
+
+      const order = state.orders.find(o => o.orderId.toUpperCase() === inputId);
+      if (!order) {
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs sm:text-sm text-center">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> រកមិនឃើញលេខទំនិញ <strong>${escapeHtml(inputId)}</strong> ទេ! សូមពិនិត្យម្តងទៀត។
+          </div>
+        `;
+        return;
+      }
+
+      resultBox.innerHTML = renderOrderCardHTML(order);
+    }
+
+    function renderMyOrdersList() {
+      const listEl = document.getElementById('my-orders-list');
+      if (!state.currentUser) {
+        listEl.innerHTML = `<p class="text-xs text-gray-500">សូមចូលគណនីដើម្បីមើលប្រវត្តិ Order ទាំងអស់របស់អ្នក ឬបញ្ចូលលេខទំនិញខាងលើ។</p>`;
+        return;
+      }
+
+      const myOrders = state.orders.filter(o => o.email.toLowerCase() === state.currentUser.email.toLowerCase());
+      if (myOrders.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-gray-500">អ្នកមិនទាន់មានប្រវត្តិបញ្ជាទិញនៅឡើយទេ។</p>`;
+        return;
+      }
+
+      listEl.innerHTML = myOrders.map(o => renderOrderCardHTML(o)).join('');
+    }
+
+    function renderOrderCardHTML(order) {
+      let statusBadge = '';
+      if (order.status === 'approved') {
+        statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold"><i class="fa-solid fa-check-circle mr-1"></i> បានអនុញ្ញាត (Approved)</span>`;
+      } else if (order.status === 'rejected') {
+        statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold"><i class="fa-solid fa-times-circle mr-1"></i> ត្រូវបានបដិសេធ</span>`;
+      } else {
+        statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-bold"><i class="fa-solid fa-clock mr-1"></i> កំពុងរង់ចាំ Owner អនុញ្ញាត</span>`;
+      }
+
+      // Unlock Secret Telegram Group Link ONLY when Owner approves!
+      let linkSection = '';
+      if (order.secretLink) {
+        if (order.status === 'approved') {
+          linkSection = `
+            <div class="mt-3 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-xs text-emerald-300">
+                <p class="font-bold"><i class="fa-solid fa-unlock"></i> Owner បានអនុញ្ញាតរួចរាល់!</p>
+                <p class="text-[11px] opacity-90">ចុចប៊ូតុងខាងស្តាំដើម្បីចូលគ្រុបមេរៀន VIP របស់អ្នក</p>
+              </div>
+              <a href="${escapeHtml(order.secretLink)}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-xs text-center shrink-0 transition">
+                <i class="fa-brands fa-telegram mr-1"></i> ចូលគ្រុបមេរៀន VIP
+              </a>
+            </div>
+          `;
+        } else {
+          linkSection = `
+            <div class="mt-3 p-2.5 rounded-xl bg-gray-950/80 border border-gray-800 text-[11px] text-amber-400 flex items-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Link ចូលគ្រុបមេរៀន VIP នឹងបង្ហាញនៅទីនេះភ្លាមៗ បន្ទាប់ពី Owner ពិនិត្យវិក្កយបត្រ និងអនុញ្ញាត!</span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-cyan-400 text-sm">${escapeHtml(order.orderId)}</span>
+            ${statusBadge}
+          </div>
+          <p class="text-sm font-bold text-white">${escapeHtml(order.productTitle)}</p>
+          <div class="flex flex-wrap justify-between text-xs text-gray-400 gap-2">
+            <span>គណនី៖ <strong class="text-gray-200">${escapeHtml(order.username)}</strong></span>
+            <span>តម្លៃ៖ <strong class="text-amber-400">$${Number(order.price).toFixed(2)}</strong></span>
+          </div>
+          ${order.customerInput ? `<p class="text-xs text-gray-400">ព័ត៌មានបន្ថែម៖ <span class="text-cyan-300">${escapeHtml(order.customerInput)}</span></p>` : ''}
+          ${linkSection}
+        </div>
+      `;
+    }
+
+    // ==================== 7. OWNER ADMIN DASHBOARD ====================
+    function switchMainView(view) {
+      const storeView = document.getElementById('store-view');
+      const adminView = document.getElementById('admin-view');
+
+      if (view === 'admin') {
+        if (!isOwner(state.currentUser)) {
+          showToast('មានតែ Owner ទាំង ២ នាក់ប៉ុណ្ណោះដែលអាចចូលផ្ទាំងនេះបាន!', 'error');
+          return;
+        }
+        storeView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        refreshAdminDashboard();
+      } else {
+        adminView.classList.add('hidden');
+        storeView.classList.remove('hidden');
+        renderProducts();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ['orders', 'products', 'announcements', 'khqr'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.admintab === tab) {
+          btn.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-gray-950 transition';
+        } else {
+          btn.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition';
+        }
+      });
+    }
+
+    function refreshAdminDashboard() {
+      // Update Stats
+      document.getElementById('stat-total-orders').textContent = state.orders.length;
+      document.getElementById('stat-pending-orders').textContent = state.orders.filter(o => o.status === 'pending').length;
+      document.getElementById('stat-approved-orders').textContent = state.orders.filter(o => o.status === 'approved').length;
+      document.getElementById('stat-total-products').textContent = state.products.length;
+
+      renderAdminOrders();
+      renderAdminProducts();
+      renderAdminAnnouncements();
+      document.getElementById('admin-khqr-preview').src = state.khqrImage;
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('admin-orders-list');
+      if (state.orders.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 text-center glass-panel rounded-2xl text-gray-400 text-sm">មិនទាន់មាន Order ពីភ្ញៀវនៅឡើយទេ</div>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map(order => `
+        <div class="glass-panel rounded-2xl p-4 border ${order.status === 'pending' ? 'border-amber-500/40' : 'border-gray-800'} space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-extrabold text-xs">${escapeHtml(order.orderId)}</span>
+            <span class="text-[11px] text-gray-400">${escapeHtml(order.createdAt)}</span>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-white">${escapeHtml(order.productTitle)}</h4>
+            <p class="text-xs text-amber-400 font-extrabold mt-0.5">តម្លៃ៖ $${Number(order.price).toFixed(2)}</p>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-gray-900/90 border border-gray-800 text-xs space-y-1">
+            <p><span class="text-gray-400">គណនីភ្ញៀវ៖</span> <strong class="text-white">${escapeHtml(order.username)}</strong> (${escapeHtml(order.email)})</p>
+            ${order.customerInput ? `<p><span class="text-gray-400">ទិន្នន័យភ្ញៀវ៖</span> <strong class="text-cyan-400 select-all">${escapeHtml(order.customerInput)}</strong></p>` : ''}
+            ${order.secretLink ? `<p><span class="text-gray-400">Link ត្រូវផ្ញើ៖</span> <span class="text-emerald-400 truncate block">${escapeHtml(order.secretLink)}</span></p>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button onclick="viewFullReceipt('${order.orderId}')" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-image text-cyan-400"></i> មើលវិក្កយបត្រ
+            </button>
+
+            ${order.status === 'pending' ? `
+              <div class="flex items-center gap-2">
+                <button onclick="updateOrderStatus('${order.orderId}', 'approved')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs">
+                  <i class="fa-solid fa-check"></i> អនុញ្ញាត
+                </button>
+                <button onclick="updateOrderStatus('${order.orderId}', 'rejected')" class="px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 font-bold text-xs">
+                  បដិសេធ
+                </button>
+              </div>
+            ` : `
+              <span class="text-xs font-bold ${order.status === 'approved' ? 'text-emerald-400' : 'text-red-400'}">
+                ${order.status === 'approved' ? `បានអនុញ្ញាតដោយ ${escapeHtml(order.approvedBy)}` : 'បានបដិសេធ'}
+              </span>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewFullReceipt(orderId) {
+      const order = state.orders.find(o => o.orderId === orderId);
+      if (!order || !order.receiptImage) return;
+      document.getElementById('full-receipt-img').src = order.receiptImage;
+      openModal('receipt-viewer-modal');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.orderId === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      order.approvedBy = state.currentUser.username;
+      saveState();
+      refreshAdminDashboard();
+      showToast(newStatus === 'approved' ? `បានអនុញ្ញាត Order ${orderId} និងបើក Link ជូនភ្ញៀវរួចរាល់!` : `បានបដិសេធ Order ${orderId}`, newStatus === 'approved' ? 'success' : 'info');
+    }
+
+    // Add / Edit / Delete Products by Owner
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+      const title = document.getElementById('prod-title').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const price = parseFloat(document.getElementById('prod-price').value);
+      const badge = document.getElementById('prod-badge').value.trim();
+      const description = document.getElementById('prod-desc').value.trim();
+      const secretLink = document.getElementById('prod-secret-link').value.trim();
+      const videoUrl = document.getElementById('prod-video-url').value.trim();
+      const inputLabel = document.getElementById('prod-input-label').value.trim();
+      const pkgRaw = document.getElementById('prod-packages').value.trim();
+
+      let packages = [];
+      if (pkgRaw) {
+        packages = pkgRaw.split('|').map(item => {
+          const parts = item.split(':');
+          return {
+            name: (parts[0] || '').trim(),
+            price: parseFloat(parts[1]) || price
+          };
+        }).filter(p => p.name);
+      }
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.products[idx] = { ...state.products[idx], title, category, price, badge, description, secretLink, videoUrl, inputLabel, packages };
+          showToast('បានកែប្រែទំនិញជោគជ័យ!', 'success');
+        }
+      } else {
+        const newProd = {
+          id: 'prod-' + Date.now(),
+          title,
+          category,
+          price,
+          badge,
+          description,
+          secretLink,
+          videoUrl,
+          inputLabel,
+          packages
+        };
+        state.products.unshift(newProd);
+        showToast('បានបន្ថែមទំនិញថ្មីចូលហាងជោគជ័យ!', 'success');
+      }
+
+      saveState();
+      resetProductForm();
+      refreshAdminDashboard();
+    }
+
+    function editProduct(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square"></i> កំពុងកែប្រែទំនិញ៖ ${escapeHtml(prod.title)}`;
+      document.getElementById('edit-product-id').value = prod.id;
+      document.getElementById('prod-title').value = prod.title;
+      document.getElementById('prod-category').value = prod.category;
+      document.getElementById('prod-price').value = prod.price;
+      document.getElementById('prod-badge').value = prod.badge || '';
+      document.getElementById('prod-desc').value = prod.description;
+      document.getElementById('prod-secret-link').value = prod.secretLink || '';
+      document.getElementById('prod-video-url').value = prod.videoUrl || '';
+      document.getElementById('prod-input-label').value = prod.inputLabel || '';
+      document.getElementById('prod-packages').value = (prod.packages || []).map(p => `${p.name}:${p.price}`).join(' | ');
+      document.getElementById('product-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      refreshAdminDashboard();
+      showToast('បានលុបទំនិញចេញពីហាងរួចរាល់', 'info');
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-plus-circle"></i> បន្ថែមទំនិញថ្មីចូលហាង`;
+      document.getElementById('edit-product-id').value = '';
+      document.getElementById('product-form').reset();
+    }
+
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-products-list');
+      container.innerHTML = state.products.map(prod => `
+        <div class="glass-panel rounded-2xl p-4 border border-gray-800 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-cyan-400 font-bold">${getCategoryMeta(prod.category).label}</span>
+              <span class="text-amber-400 font-extrabold">$${Number(prod.price).toFixed(2)}</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">${escapeHtml(prod.title)}</h4>
+            <p class="text-xs text-gray-400 line-clamp-2 mt-1">${escapeHtml(prod.description)}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-gray-800">
+            <button onclick="editProduct('${prod.id}')" class="flex-1 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs font-bold">
+              <i class="fa-solid fa-pen"></i> កែប្រែ
+            </button>
+            <button onclick="deleteProduct('${prod.id}')" class="flex-1 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i> លុប
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Owner Announcements
+    function handleSendAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById('ann-title').value.trim();
+      const message = document.getElementById('ann-message').value.trim();
+
+      state.announcements.unshift({
+        id: 'ann-' + Date.now(),
+        title,
+        message,
+        author: state.currentUser.username,
+        date: new Date().toLocaleString('km-KH')
+      });
+
+      saveState();
+      e.target.reset();
+      updateAnnouncementsUI();
+      renderAdminAnnouncements();
+      showToast('បានផ្ញើដំណឹងទៅកាន់ភ្ញៀវទាំងអស់រួចរាល់!', 'success');
+    }
+
+    function deleteAnnouncement(id) {
+      state.announcements = state.announcements.filter(a => a.id !== id);
+      saveState();
+      updateAnnouncementsUI();
+      renderAdminAnnouncements();
+    }
+
+    function renderAdminAnnouncements() {
+      const container = document.getElementById('admin-announcements-list');
+      container.innerHTML = state.announcements.map(ann => `
+        <div class="p-3.5 rounded-xl bg-gray-900 border border-gray-800 flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-amber-400">${escapeHtml(ann.title)}</p>
+            <p class="text-xs text-gray-300 mt-0.5">${escapeHtml(ann.message)}</p>
+            <p class="text-[10px] text-gray-500 mt-1">ដោយ ${escapeHtml(ann.author)} • ${escapeHtml(ann.date)}</p>
+          </div>
+          <button onclick="deleteAnnouncement('${ann.id}')" class="text-red-400 hover:text-red-300 text-xs p-1">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function updateAnnouncementsUI() {
+      const count = state.announcements.length;
+      document.getElementById('notif-count').textContent = count;
+      document.getElementById('bell-badge').textContent = count;
+      if (count > 0) {
+        document.getElementById('marquee-text').textContent = `${state.announcements[0].title} — ${state.announcements[0].message}`;
+      }
+    }
+
+    function openNotificationsModal() {
+      const list = document.getElementById('public-notifications-list');
+      list.innerHTML = state.announcements.map(ann => `
+        <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-400">${escapeHtml(ann.title)}</span>
+            <span class="text-[10px] text-gray-500">${escapeHtml(ann.date)}</span>
+          </div>
+          <p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(ann.message)}</p>
+          <p class="text-[10px] text-cyan-400 pt-1">ប្រកាសដោយ៖ ${escapeHtml(ann.author)}</p>
+        </div>
+      `).join('');
+      openModal('notifications-modal');
+    }
+
+    // KHQR Upload by Owner
+    function handleUploadKhqr(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.khqrImage = evt.target.result;
+        saveState();
+        document.getElementById('admin-khqr-preview').src = state.khqrImage;
+        showToast('បានផ្លាស់ប្តូររូបភាព KHQR របស់ហាងជោគជ័យ!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultKhqr() {
+      state.khqrImage = DEFAULT_KHQR_SVG;
+      saveState();
+      document.getElementById('admin-khqr-preview').src = state.khqrImage;
+      showToast('បានត្រឡប់ទៅរូបភាព KHQR ដើមវិញ', 'info');
+    }
+
+    // ==================== 8. MOD FREE FIRE VIDEO PLAYER ====================
+    function openVideoModal(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || !prod.videoUrl) return;
+
+      document.getElementById('video-modal-title').innerHTML = `<i class="fa-solid fa-circle-play text-rose-500"></i> ${escapeHtml(prod.title)}`;
+      const container = document.getElementById('video-player-container');
+
+      if (prod.videoUrl.includes('youtube.com') || prod.videoUrl.includes('youtu.be')) {
+        let embedUrl = prod.videoUrl;
+        if (embedUrl.includes('watch?v=')) {
+          embedUrl = embedUrl.replace('watch?v=', 'embed/');
+        } else if (embedUrl.includes('youtu.be/')) {
+          embedUrl = embedUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+        }
+        container.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        container.innerHTML = `<video src="${escapeHtml(prod.videoUrl)}" controls autoplay class="w-full h-full object-contain"></video>`;
+      }
+
+      openModal('video-modal');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('video-player-container').innerHTML = '';
+      closeModal('video-modal');
+    }
+
+    // ==================== 9. MODAL & UTILITY HELPERS ====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openAuthModal() {
+      openModal('auth-modal');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+        error: 'bg-red-950/95 border-red-500 text-red-200',
+        info: 'bg-gray-900/95 border-cyan-500 text-cyan-200'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-red-400',
+        info: 'fa-circle-info text-cyan-400'
+      };
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl backdrop-blur-md flex items-center gap-3 text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type]}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type]} text-base shrink-0"></i>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAuthUI();
+      updateAnnouncementsUI();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
