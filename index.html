@@ -26,6 +26,7 @@
               card: '#111827',
               border: '#1f2937',
               cyan: '#06b6d4',
+    
               purple: '#8b5cf6',
               gold: '#f59e0b',
               khqr: '#e1232e'
@@ -1746,6 +1747,51 @@
       updateAnnouncementsUI();
       renderProducts();
     });
-  </script>
+  </script><script>
+const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx4IBMxaSBOEyqkPB_4-0LSpzKJgmDU8l-U7mhlKLlc0ikdg8zVxJo0FKJum--rymzY/exec";
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parts = String(reader.result || "").split(",");
+      resolve(parts.length > 1 ? parts[1] : parts[0]);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function sendOrderAndReceipt(orderData, receiptFile) {
+  let receiptBase64 = "";
+  let fileName = "receipt.png";
+
+  if (receiptFile) {
+    receiptBase64 = await fileToBase64(receiptFile);
+    fileName = receiptFile.name || "receipt.png";
+  }
+
+  const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      orderId: orderData.orderId || ("ORD-" + Date.now()),
+      username: orderData.username || "",
+      contact: orderData.contact || "",
+      item: orderData.item || "",
+      price: orderData.price || "",
+      receiptBase64,
+      fileName
+    })
+  });
+
+  const data = await res.json();
+  if (!data.ok) {
+    throw new Error(data.error || "បញ្ជូនទៅ Telegram មិនបានជោគជ័យ");
+  }
+  return data;
+}
+</script>
+
 </body>
 </html>
